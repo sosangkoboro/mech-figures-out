@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MECH Figures OUT Hub</title>
+<meta name="description" content="Notes, slides, previous year questions and assignments for mechanical engineering students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Tokens */
+:root{
+  --navy:#0E1A2F; --navy-2:#16264A; --red:#8E1B26; --red-dark:#6F121B;
+  --paper:#F3F4F7; --white:#fff; --ink:#1A2232; --muted:#5E6779; --line:#E1E4EA;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:14px; --ease:cubic-bezier(.2,.7,.2,1);
+  --shadow:0 1px 2px rgba(14,26,47,.05),0 8px 24px rgba(14,26,47,.06);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:clamp(1.45rem,2.6vw,1.85rem)}
+.sub{color:var(--muted);margin-top:4px;max-width:56ch;font-size:.97rem}
+section.block{padding:72px 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.link{color:var(--red);font-weight:600;font-size:.93rem;white-space:nowrap}
+.link:hover{text-decoration:underline}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(14,26,47,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.site-header::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--red) 0 30%,transparent 30%)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;background:var(--red);font:700 1.2rem var(--serif);border-radius:9px}
+.brand-text{font:700 1.05rem var(--serif)}
+.brand-text em{font-style:normal;font-weight:500;color:#AEB7C9}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a,.dd-btn{color:#CBD2E0;font:500 .94rem var(--sans);padding:9px 15px;border-radius:8px;background:none;border:0;cursor:pointer;position:relative;transition:color .2s,background .2s}
+.nav a:hover,.dd-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a.active,.dd-btn.active{color:#fff;background:rgba(255,255,255,.1)}
+.nav a.active::after,.dd-btn.active::after{content:"";position:absolute;left:15px;right:15px;bottom:2px;height:2px;background:var(--red);border-radius:2px}
+.dropdown{position:relative}
+.caret{display:inline-block;border:4px solid transparent;border-top-color:currentColor;margin-left:4px;transform:translateY(3px)}
+.dd-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:260px;background:#fff;border-radius:var(--r);padding:8px;box-shadow:0 20px 48px rgba(14,26,47,.25);opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s var(--ease)}
+.dropdown:hover .dd-menu,.dropdown.open .dd-menu,.dropdown:focus-within .dd-menu{opacity:1;visibility:visible;transform:none}
+.dd-menu a{display:block;color:var(--ink);padding:10px 14px;border-radius:8px}
+.dd-menu a:hover{background:var(--paper);color:var(--red)}
+.dd-menu a.active{color:var(--red);background:var(--paper)}.dd-menu a.active::after{display:none}
+.nav-toggle{display:none;background:rgba(255,255,255,.08);border:0;border-radius:8px;width:44px;height:44px;cursor:pointer}
+.nav-toggle span{display:block;width:20px;height:2px;background:#fff;margin:5px auto;transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;padding:80px 0 112px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-140px;top:-160px;width:480px;height:480px;border-radius:50%;border:64px solid rgba(142,27,38,.5)}
+.hero::after{content:"";position:absolute;left:38%;bottom:-120px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+.kicker{color:#AEB7C9;font-size:.95rem;margin-bottom:14px;padding-left:14px;border-left:3px solid var(--red)}
+.hero h1{color:#fff;font-size:clamp(2.5rem,6.4vw,4.4rem);max-width:11ch;animation:rise .8s var(--ease) both}
+.hero blockquote{margin:22px 0 30px;max-width:46ch;font:italic 500 1.1rem/1.65 var(--serif);color:#C3CADA;animation:rise .8s .1s var(--ease) both}
+.search{display:flex;max-width:580px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 18px 44px rgba(0,0,0,.32);animation:rise .8s .2s var(--ease) both}
+.search input{flex:1;border:0;padding:12px 14px;font:inherit;color:var(--ink);min-width:0;background:none}
+.search input:focus{outline:none}
+.search:focus-within{box-shadow:0 0 0 3px var(--red),0 18px 44px rgba(0,0,0,.32)}
+.btn{display:inline-flex;align-items:center;background:var(--red);color:#fff;border:0;border-radius:8px;padding:0 24px;font:600 .95rem var(--sans);cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--red-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;animation:rise .8s .3s var(--ease) both}
+.chips a{font-size:.85rem;color:#D5DAE5;border:1px solid rgba(255,255,255,.22);padding:5px 13px;border-radius:999px;transition:.2s}
+.chips a:hover{background:#fff;color:var(--navy);border-color:#fff}
+.spot{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:26px;backdrop-filter:blur(6px);animation:rise .8s .25s var(--ease) both}
+.spot-label{font-size:.85rem;color:#AEB7C9;margin-bottom:10px}
+.spot h2{color:#fff;font-size:1.5rem}
+.spot-sub{color:#C3CADA;margin:6px 0 20px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Quick tiles overlap the hero */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-52px;position:relative;z-index:2}
+.tile{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);border-bottom:3px solid transparent;display:flex;flex-direction:column;gap:2px;transition:transform .25s var(--ease),border-color .25s}
+.tile strong{font:700 1rem var(--serif);color:var(--navy)}
+.tile span{font-size:.85rem;color:var(--muted)}
+.tile:hover{transform:translateY(-3px);border-bottom-color:var(--red)}
+
+/* Subject cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);transition:transform .25s var(--ease),border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--red)}
+.code{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--navy);color:#fff;font:700 .95rem var(--serif);margin-bottom:6px;transition:background .25s}
+.card:hover .code{background:var(--red)}
+.card h3{font-size:1.3rem}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
+.card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:4px;border-top:1px solid var(--line)}
+.count{font-size:.85rem;color:var(--muted)}
+
+/* Resource rows */
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;box-shadow:var(--shadow);transition:border-color .2s,transform .2s var(--ease)}
+.row:hover{border-color:var(--navy);transform:translateX(2px)}
+.ficon{flex:none;display:grid;place-items:center;width:46px;height:56px;border-radius:8px;font:700 .72rem var(--sans);letter-spacing:.04em;color:#fff;background:var(--red)}
+.ficon.ppt{background:var(--navy)}
+.row .t{flex:1;min-width:0}
+.row .t strong{display:block;font-weight:600;font-size:1.02rem;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:4px;color:var(--muted);font-size:.85rem}
+.tag{background:var(--paper);color:var(--navy);font-weight:600;padding:2px 10px;border-radius:999px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--navy);color:var(--navy);background:#fff;font:600 .85rem var(--sans);padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s;min-height:40px}
+.pill:hover{background:var(--navy);color:#fff}
+.pill.solid{background:var(--red);border-color:var(--red);color:#fff}
+.pill.solid:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.pill.light{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.pill.light:hover{background:#fff;color:var(--navy)}
+.empty{background:#fff;border:1px dashed #C9CED8;border-radius:var(--r);padding:28px;color:var(--muted)}
+
+/* Announcements & inner pages */
+.notice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow)}
+.notice+.notice{margin-top:12px}
+.notice time{color:var(--muted);font-size:.85rem;font-weight:500}
+.notice p{margin-top:4px}
+.page-head{background:var(--navy);color:#fff;padding:60px 0 52px;position:relative;overflow:hidden}
+.page-head::after{content:"";position:absolute;right:-80px;top:-100px;width:300px;height:300px;border-radius:50%;border:40px solid rgba(142,27,38,.45)}
+.page-head .wrap{position:relative;z-index:1}
+.page-head h1{color:#fff;font-size:clamp(2rem,4.4vw,3rem)}
+.page-head p{color:#C3CADA;margin-top:10px;max-width:56ch}
+.page-body{padding:40px 0 0}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.tools input,.tools select{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+.tools input{flex:1;min-width:220px}
+.prose{max-width:66ch}.prose p+p{margin-top:14px}
+.footer-gap{height:88px}
+.site-footer{background:var(--navy);color:#AEB7C9;padding:30px 0;font-size:.9rem;border-top:3px solid var(--red)}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.site-footer strong{color:#fff;font-family:var(--serif);font-size:1.05rem}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(14,26,47,.72);display:grid;place-items:center;z-index:100;padding:16px}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;width:min(960px,100%);height:min(88vh,780px);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;animation:rise .3s var(--ease)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--navy);color:#fff;font-weight:600}
+.modal-head button{background:none;border:0;color:#fff;font-size:2rem;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.modal iframe{flex:1;border:0;width:100%}
+
+/* Tablet */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .spot{display:none}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+/* Mobile nav */
+@media(max-width:860px){
+  .nav-toggle{display:block}
+  .nav{position:absolute;top:71px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;gap:2px;padding:12px 24px 20px;display:none;border-bottom:3px solid var(--red);box-shadow:0 20px 30px rgba(0,0,0,.25)}
+  .nav.open{display:flex;animation:rise .25s var(--ease)}
+  .nav a,.dd-btn{padding:14px 12px;font-size:1.02rem;text-align:left;min-height:48px}
+  .nav a.active::after,.dd-btn.active::after{left:0;right:auto;width:3px;height:calc(100% - 16px);top:8px;bottom:auto}
+  .dropdown .dd-menu{position:static;opacity:1;visibility:visible;transform:none;background:transparent;box-shadow:none;padding:0 0 0 14px;min-width:0}
+  .dd-menu a{color:#C3CADA}.dd-menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .dd-menu a.active{background:rgba(255,255,255,.1);color:#fff}
+  .dd-btn .caret{display:none}
+}
+/* Mobile */
+@media(max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:48px 0 84px}
+  .hero blockquote{font-size:1rem;margin:18px 0 24px}
+  .search{flex-direction:column;padding:8px;gap:6px}
+  .search input{padding:12px}
+  .search .btn{padding:13px;justify-content:center}
+  .tiles{gap:10px;margin-top:-40px}
+  .tile{padding:14px}
+  .tile strong{font-size:.92rem}
+  .grid{grid-template-columns:1fr}
+  section.block{padding-top:52px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:8px}
+  .row{flex-wrap:wrap;padding:16px;gap:12px 14px}
+  .ficon{width:40px;height:48px}
+  .row .t{flex:1 1 calc(100% - 60px)}
+  .acts{width:100%}
+  .acts .pill{flex:1}
+  .tools select,.tools input{width:100%;flex:1 1 100%}
+  .modal{padding:0}.modal-box{height:100%;border-radius:0}
+  .footer-gap{height:56px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#/home" aria-label="MECH Figures OUT Hub home">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">MECH Figures OUT <em>Hub</em></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#/home" data-route="home">Home</a>
+      <a href="#/subjects" data-route="subjects">Subjects</a>
+      <div class="dropdown">
+        <button class="dd-btn" aria-expanded="false" data-route="resources">Resources <span class="caret"></span></button>
+        <div class="dd-menu">
+          <a href="#/notes" data-route="notes">Lecture Notes</a>
+          <a href="#/ppt" data-route="ppt">PPT Library</a>
+          <a href="#/pyq" data-route="pyq">Previous Year Questions</a>
+          <a href="#/assignments" data-route="assignments">Assignments</a>
+          <a href="#/announcements" data-route="announcements">Announcements</a>
+        </div>
+      </div>
+      <a href="#/about" data-route="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <strong>MECH Figures OUT</strong>
+    <span>Free study resources for mechanical engineering students.</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="PDF preview">
+    <div class="modal-head"><span id="modal-title"></span><button id="modal-close" aria-label="Close preview">&times;</button></div>
+    <iframe id="modal-frame" title="PDF preview" loading="lazy"></iframe>
+  </div>
+</div>
+
+<script>
+/* MECH Figures OUT Hub: data, router and views.
+   To add a resource: add an object to RESOURCES with a Google Drive file ID
+   (share the file as "Anyone with the link can view"). */
+
+const SUBJECTS = [
+  { id: 'fluid-mechanics-2', name: 'Fluid Mechanics-II', blurb: 'Boundary layers, turbulence, compressible flow and turbomachines.' },
+  { id: 'ic-engine', name: 'I C Engine', blurb: 'Engine cycles, combustion, fuel systems, emissions and performance.' },
+  { id: 'environmental-studies', name: 'Environmental Studies', blurb: 'Ecosystems, pollution, resources and sustainable development.' }
+];
+
+const TYPES = {
+  notes: 'Lecture Notes', ppt: 'PPT Library', pyq: 'Previous Year Questions', assignment: 'Assignments'
+};
+
+// drive: replace each REPLACE_WITH_FILE_ID with the real Google Drive file ID
+const RESOURCES = [
+  { title: 'Unit 1 Notes', subject: 'fluid-mechanics-2', type: 'notes', fmt: 'pdf', drive: 'REPLACE_WITH_FILE_ID', date: '2026-12-08' },
+  { title: 'Lecture 2 Slides', subject: 'ic-engine', type: 'ppt', fmt: 'ppt', drive: 'REPLACE_WITH_FILE_ID', date: '2026-12-06' },
+  { title: 'Assignment 1', subject: 'environmental-studies', type: 'assignment', fmt: 'pdf', drive: 'REPLACE_WITH_FILE_ID', date: '2026-12-03' }
+];
+
+const ANNOUNCEMENTS = [
+  { date: '2026-12-08', text: 'Important academic announcements will appear here.' }
+];
+
+const PAGES = {
+  notes: { title: 'Lecture Notes', type: 'notes', desc: 'Topic-wise notes for every subject.' },
+  ppt: { title: 'PPT Library', type: 'ppt', desc: 'Lecture slides you can download.' },
+  pyq: { title: 'Previous Year Questions', type: 'pyq', desc: 'Past exam papers for practice.' },
+  assignments: { title: 'Assignments', type: 'assignment', desc: 'Assignments and submission material.' },
+  all: { title: 'All Resources', type: '', desc: 'Search every note, slide, paper and assignment.' }
+};
+
+const state = { q: '', subject: '' };
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app');
+const subjectName = id => (SUBJECTS.find(s => s.id === id) || {}).name || id;
+const fmtDate = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* Resource helpers */
+const downloadUrl = r => `https://drive.google.com/uc?export=download&id=${r.drive}`;
+const previewUrl = r => `https://drive.google.com/file/d/${r.drive}/preview`;
+
+function resourceRow(r) {
+  const preview = r.fmt === 'pdf'
+    ? `<button class="pill" data-preview="${esc(previewUrl(r))}" data-title="${esc(r.title)}">View PDF</button>` : '';
+  const dl = `<a class="pill solid" href="${downloadUrl(r)}" target="_blank" rel="noopener">Download ${r.fmt.toUpperCase()}</a>`;
+  return `<article class="row"><span class="ficon ${r.fmt}" aria-hidden="true">${r.fmt.toUpperCase()}</span>
+    <div class="t"><strong>${esc(r.title)}</strong>
+    <div class="meta"><span class="tag">${esc(subjectName(r.subject))}</span><span>${TYPES[r.type]}</span><span>${fmtDate(r.date)}</span></div></div>
+    <div class="acts">${preview}${dl}</div></article>`;
+}
+
+function filterResources({ type = '', subject = '', q = '' }) {
+  q = q.trim().toLowerCase();
+  return RESOURCES.filter(r =>
+    (!type || r.type === type) && (!subject || r.subject === subject) &&
+    (!q || `${r.title} ${subjectName(r.subject)} ${TYPES[r.type]}`.toLowerCase().includes(q)))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+const listHtml = rows => rows.length ? rows.map(resourceRow).join('')
+  : '<div class="empty">No resources match your search. Try another subject or topic.</div>';
+
+const subjectCode = n => n.split(/[\s-]+/).map(w => w[0]).join('').slice(0, 3).toUpperCase();
+const subjectCard = s => {
+  const n = RESOURCES.filter(r => r.subject === s.id).length;
+  return `<a class="card" href="#/subject/${s.id}"><span class="code">${subjectCode(s.name)}</span>
+    <h3>${s.name}</h3><p>${s.blurb}</p>
+    <div class="card-foot"><span class="count">${n} resource${n === 1 ? '' : 's'}</span><span class="link">Explore &rarr;</span></div></a>`;
+};
+
+/* Views */
+const views = {
+  home() {
+    const recent = filterResources({}).slice(0, 5);
+    const latest = recent[0];
+    const tiles = [['notes', 'notes', 'Lecture Notes'], ['ppt', 'ppt', 'PPT Library'], ['pyq', 'pyq', 'Previous Year Questions'], ['assignments', 'assignment', 'Assignments']]
+      .map(([href, t, label]) => { const n = RESOURCES.filter(r => r.type === t).length;
+        return `<a class="tile" href="#/${href}"><strong>${label}</strong><span>${n} file${n === 1 ? '' : 's'}</span></a>`; }).join('');
+    return `
+    <section class="hero"><div class="wrap hero-grid">
+      <div class="hero-main">
+        <p class="kicker">Mechanical Engineering study hub</p>
+        <h1>Your learning, one place.</h1>
+        <blockquote>&ldquo;Don&rsquo;t take yourself so seriously. You&rsquo;re just a monkey with a plan.&rdquo;</blockquote>
+        <form class="search" id="hero-search" role="search">
+          <input type="search" name="q" placeholder="Search by subject or topic..." aria-label="Search resources">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div class="chips" aria-label="Jump to a subject">${SUBJECTS.map(s => `<a href="#/subject/${s.id}">${s.name}</a>`).join('')}</div>
+      </div>
+      ${latest ? `<aside class="spot" aria-label="Latest upload"><p class="spot-label">Latest upload</p>
+        <h2>${esc(latest.title)}</h2><p class="spot-sub">${esc(subjectName(latest.subject))}</p>
+        <div class="acts">${latest.fmt === 'pdf' ? `<button class="pill light" data-preview="${esc(previewUrl(latest))}" data-title="${esc(latest.title)}">View PDF</button>` : ''}
+        <a class="pill solid" href="${downloadUrl(latest)}" target="_blank" rel="noopener">Download ${latest.fmt.toUpperCase()}</a></div></aside>` : ''}
+    </div></section>
+    <div class="wrap">
+      <div class="tiles">${tiles}</div>
+      <section class="block"><div class="sec-head"><div><h2>Explore subjects</h2><p class="sub">Open a subject for its notes, slides, papers and assignments.</p></div><a class="link" href="#/subjects">All subjects &rarr;</a></div>
+        <div class="grid">${SUBJECTS.map(subjectCard).join('')}</div></section>
+      <section class="block"><div class="sec-head"><div><h2>Recently uploaded</h2><p class="sub">The latest material added to the hub.</p></div><a class="link" href="#/all">Browse all &rarr;</a></div>
+        <div class="list">${listHtml(recent)}</div></section>
+      <section class="block"><div class="sec-head"><div><h2>Announcements</h2><p class="sub">Updates from faculty and class representatives.</p></div><a class="link" href="#/announcements">See all &rarr;</a></div>
+        ${ANNOUNCEMENTS.slice(0, 2).map(noticeHtml).join('')}</section>
+      <div class="footer-gap"></div>
+    </div>`;
+  },
+
+  subjects() {
+    return pageShell('Subjects', 'Choose a subject to open its page.', `<div class="grid">${SUBJECTS.map(subjectCard).join('')}</div>`);
+  },
+
+  subject(id) {
+    const s = SUBJECTS.find(x => x.id === id);
+    if (!s) return notFound();
+    const body = Object.entries(TYPES).map(([t, label]) => {
+      const rows = filterResources({ type: t, subject: id });
+      return `<section style="margin-bottom:32px"><h2>${label}</h2><div class="list">${rows.length ? rows.map(resourceRow).join('') : '<div class="empty">Nothing uploaded yet.</div>'}</div></section>`;
+    }).join('');
+    return pageShell(s.name, s.blurb, body);
+  },
+
+  resources(key) {
+    const p = PAGES[key];
+    const opts = SUBJECTS.map(s => `<option value="${s.id}" ${state.subject === s.id ? 'selected' : ''}>${s.name}</option>`).join('');
+    const tools = `<div class="tools">
+      <input type="search" id="f-q" placeholder="Search by topic..." value="${esc(state.q)}" aria-label="Search by topic">
+      <select id="f-subject" aria-label="Filter by subject"><option value="">All subjects</option>${opts}</select>
+      ${key === 'all' ? `<select id="f-type" aria-label="Filter by type"><option value="">All types</option>${Object.entries(TYPES).map(([t, l]) => `<option value="${t}">${l}</option>`).join('')}</select>` : ''}
+    </div><div class="list" id="results"></div>`;
+    return pageShell(p.title, p.desc, tools);
+  },
+
+  announcements() {
+    return pageShell('Announcements', 'Important academic updates.', ANNOUNCEMENTS.map(noticeHtml).join(''));
+  },
+
+  about() {
+    return pageShell('About', 'Why this hub exists.', `<div class="prose">
+      <p>MECH Figures OUT Hub is a free, central place for mechanical engineering students to find lecture notes, slides, previous year questions and assignments.</p>
+      <p>Files are stored on Google Drive and can be previewed here or downloaded. There is no sign-in; everything is open to students.</p></div>`);
+  }
+};
+
+function noticeHtml(n) { return `<div class="notice"><time>${fmtDate(n.date)}</time><p>${esc(n.text)}</p></div>`; }
+function pageShell(title, desc, body) {
+  return `<section class="page-head"><div class="wrap"><h1>${title}</h1><p>${desc}</p></div></section>
+    <div class="wrap page-body">${body}<div class="footer-gap"></div></div>`;
+}
+function notFound() { return pageShell('Page not found', 'That page does not exist.', '<a class="pill solid" href="#/home">Back to home</a>'); }
+
+/* Router */
+function route() {
+  const [name = 'home', arg] = location.hash.replace(/^#\//, '').split('/');
+  let html, active = name;
+  if (PAGES[name]) { html = views.resources(name); active = 'resources'; }
+  else if (name === 'subject') { html = views.subject(arg); active = 'subjects'; }
+  else if (views[name]) html = views[name]();
+  else html = notFound();
+  if (['announcements'].includes(name)) active = 'resources';
+
+  app.innerHTML = html;
+  document.title = 'MECH Figures OUT Hub';
+  document.querySelectorAll('[data-route]').forEach(a => a.classList.toggle('active', a.dataset.route === active));
+  closeNav();
+  window.scrollTo(0, 0);
+  if (PAGES[name]) bindResourcePage(name);
+  const hs = $('#hero-search');
+  if (hs) hs.addEventListener('submit', e => { e.preventDefault(); state.q = hs.q.value; state.subject = ''; location.hash = '#/all'; });
+}
+
+function bindResourcePage(key) {
+  const q = $('#f-q'), sub = $('#f-subject'), typ = $('#f-type');
+  const draw = () => {
+    state.q = q.value; state.subject = sub.value;
+    $('#results').innerHTML = listHtml(filterResources({ type: typ ? typ.value : PAGES[key].type, subject: state.subject, q: state.q }));
+  };
+  [q, sub, typ].forEach(el => el && el.addEventListener('input', draw));
+  draw();
+}
+
+/* Nav behaviour */
+const nav = $('#nav'), toggle = $('.nav-toggle'), dd = $('.dropdown'), ddBtn = $('.dd-btn');
+function closeNav() { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); dd.classList.remove('open'); ddBtn.setAttribute('aria-expanded', 'false'); }
+toggle.addEventListener('click', () => { const o = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', o); });
+ddBtn.addEventListener('click', () => { const o = dd.classList.toggle('open'); ddBtn.setAttribute('aria-expanded', o); });
+document.addEventListener('click', e => { if (!dd.contains(e.target)) dd.classList.remove('open'); });
+
+/* PDF preview modal */
+const modal = $('#modal'), frame = $('#modal-frame');
+function closeModal() { modal.hidden = true; frame.src = 'about:blank'; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-preview]');
+  if (b) { $('#modal-title').textContent = b.dataset.title; frame.src = b.dataset.preview; modal.hidden = false; }
+  if (e.target === modal) closeModal();
+});
+$('#modal-close').addEventListener('click', closeModal);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeNav(); } });
+
+window.addEventListener('hashchange', route);
+route();
+
+</script>
+</body>
+</html>
